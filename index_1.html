@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poésie · Révision Commentaire</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  :root{--bg:#0f1115;--card:#191c24;--card2:#21252f;--line:#2c313d;--ink:#f2eee6;--soft:#9aa0ad;
+    --ox:#e0584f;--gold:#e0b257;--green:#5fd08a;--red:#f0726a;--accent:#7c8cff;--violet:#b07cff}
+  html,body{background:var(--bg);color:var(--ink);font-family:'Lora',Georgia,serif;height:100%}
+  body{display:flex;flex-direction:column;min-height:100vh}
+  .wrap{max-width:700px;margin:0 auto;width:100%;padding:16px;flex:1;display:flex;flex-direction:column}
+  header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  header h1{font-size:17px;font-weight:600}
+  header .pill{font-size:11px;color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:3px 9px;margin-left:auto}
+  .bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));transition:width .4s}
+  .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-bottom:14px}
+  .meta b{color:var(--gold)} .streak{color:var(--ox)}
+  .modes{display:grid;gap:10px}
+  .mode{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;cursor:pointer;transition:.15s;display:flex;align-items:center;gap:13px}
+  .mode:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .mode .ic{font-size:22px;width:34px;text-align:center}
+  .mode h3{font-size:14.5px;margin-bottom:2px} .mode p{font-size:11.5px;color:var(--soft)}
+  .mode .n{margin-left:auto;font-size:11px;color:var(--soft);text-align:right} .mode .n b{display:block;font-size:17px;color:var(--ink)}
+  .sec{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--soft);margin:16px 2px 4px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px;flex:1;display:flex;flex-direction:column}
+  .tag{align-self:flex-start;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);border-radius:99px;padding:3px 10px;margin-bottom:13px}
+  .tag.plan{color:var(--violet)} .tag.saisie{color:var(--green)}
+  .text{background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.55;white-space:pre-line;max-height:230px;overflow:auto;margin-bottom:14px}
+  .q{font-size:19px;line-height:1.45;margin-bottom:auto} .q .hl{color:var(--gold);font-style:italic}
+  .opts{display:grid;gap:9px;margin-top:16px}
+  .opt{background:var(--card2);border:1.5px solid var(--line);border-radius:11px;padding:12px 14px;font-size:14.5px;cursor:pointer;text-align:left;color:var(--ink);transition:.12s;font-family:inherit;line-height:1.4}
+  .opt:hover{border-color:var(--accent)} .opt.good{border-color:var(--green);background:rgba(95,208,138,.13)}
+  .opt.bad{border-color:var(--red);background:rgba(240,114,106,.13)} .opt:disabled{cursor:default}
+  input.ti{width:100%;background:var(--card2);border:1.5px solid var(--line);border-radius:11px;padding:13px 14px;font-size:16px;color:var(--ink);font-family:inherit;margin-top:16px;outline:none}
+  input.ti:focus{border-color:var(--accent)}
+  .fb{margin-top:14px;padding:13px 14px;border-radius:11px;font-size:14px;line-height:1.5;display:none}
+  .fb.ok{display:block;background:rgba(95,208,138,.1);border:1px solid var(--green)}
+  .fb.no{display:block;background:rgba(240,114,106,.1);border:1px solid var(--red)}
+  .fb .ans{color:var(--gold);font-weight:600} .fb .ex{display:block;margin-top:6px;color:var(--soft);font-size:12.5px}
+  .rewrite{margin-top:11px;font-size:12.5px;color:var(--soft)} .rewrite input{margin-top:7px}
+  .btns{display:flex;gap:10px;margin-top:12px}
+  button.act{flex:1;background:var(--accent);color:#fff;border:none;border-radius:11px;padding:13px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+  button.act.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)} button.act:active{transform:scale(.99)}
+  .done{text-align:center;padding:26px 10px} .done .big{font-size:44px} .done h2{margin:10px 0 6px;font-size:21px} .done p{color:var(--soft);font-size:13.5px;margin-bottom:14px}
+  .stat2{display:flex;gap:10px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+  .stat2 div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 14px} .stat2 b{display:block;font-size:20px} .stat2 .g{color:var(--green)} .stat2 .y{color:var(--gold)}
+  .chip{display:inline-block;font-size:12px;color:var(--soft);background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:4px 11px;margin:3px} .chip.bad{color:var(--red);border-color:var(--red)}
+  .foot{font-size:11px;color:var(--soft);text-align:center;padding:10px} kbd{font-family:inherit;background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12px;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="foot">Maîtrise = carte retapée correctement en <b>saisie libre</b> (pas seulement reconnue en QCM) · <kbd>Entrée</kbd> valide et avance</div>
+
+<script>
+const DECK = [
+ {c:"Mètres",q:"Vers de 12 syllabes ?",a:"alexandrin",o:["alexandrin","décasyllabe","octosyllabe","hexasyllabe"],ex:"12 syllabes = alexandrin (vers noble, tragédie, grande poésie)."},
+ {c:"Mètres",q:"Vers de 10 syllabes ?",a:"décasyllabe",o:["décasyllabe","alexandrin","octosyllabe","ennéasyllabe"],ex:"10 = décasyllabe."},
+ {c:"Mètres",q:"Vers de 8 syllabes ?",a:"octosyllabe",o:["octosyllabe","heptasyllabe","décasyllabe","hexasyllabe"],ex:"8 = octosyllabe (vers rapide, léger)."},
+ {c:"Mètres",q:"Vers de 6 syllabes ?",a:"hexasyllabe",o:["hexasyllabe","heptasyllabe","pentasyllabe","octosyllabe"],ex:"6 = hexasyllabe."},
+ {c:"Mètres",q:"Vers de 7 syllabes ?",a:"heptasyllabe",o:["heptasyllabe","hexasyllabe","octosyllabe","pentasyllabe"],ex:"7 = heptasyllabe (vers impair, musical, cher à Verlaine)."},
+ {c:"Mètres",q:"La coupe au milieu de l’alexandrin (après la 6e syllabe) ?",a:"césure",o:["césure","hémistiche","diérèse","cadence"],ex:"La césure coupe l’alexandrin en deux hémistiches de 6 syllabes."},
+ {c:"Mètres",q:"Chaque moitié de l’alexandrin (6+6) ?",a:"hémistiche",o:["hémistiche","césure","pied","tercet"],ex:"Hémistiche = demi-vers délimité par la césure."},
+
+ {c:"Scansion",q:"Le « e » muet en FIN de vers…",a:"ne se compte jamais",o:["ne se compte jamais","se compte toujours","compte une fois sur deux","double la syllabe"],ex:"Le -e final du vers ne compte pas."},
+ {c:"Scansion",q:"Le « e » muet devant une voyelle, à l’intérieur du vers…",a:"ne se compte pas (élision)",o:["ne se compte pas (élision)","se compte toujours","compte double","fait une diérèse"],ex:"Élision : « une heure » → le -e s’efface devant la voyelle."},
+ {c:"Scansion",q:"Prononcer en 2 syllabes ce qu’on dit d’ordinaire en 1 (li-on, di-eu) ?",a:"diérèse",o:["diérèse","synérèse","élision","césure"],ex:"Diérèse : allonge le vers, met le mot en valeur."},
+ {c:"Scansion",q:"Prononcer en 1 syllabe ce qu’on pourrait dire en 2 ?",a:"synérèse",o:["synérèse","diérèse","hiatus","césure"],ex:"Synérèse : contraire de la diérèse."},
+ {c:"Scansion",q:"La phrase déborde du vers sur le suivant sans pause :",a:"enjambement",o:["enjambement","rejet","contre-rejet","hiatus"],ex:"Enjambement → effet de continuité, de débordement."},
+ {c:"Scansion",q:"Un mot court renvoyé au début du vers suivant, isolé/souligné :",a:"rejet",o:["rejet","contre-rejet","enjambement","hémistiche"],ex:"Rejet : l’élément rejeté est mis en relief."},
+ {c:"Scansion",q:"Un mot en fin de vers qui appartient à la phrase du vers suivant :",a:"contre-rejet",o:["contre-rejet","rejet","enjambement","césure"],ex:"Contre-rejet : amorce en fin de vers, complétée juste après."},
+
+ {c:"Rimes",q:"Schéma ABAB :",a:"rimes croisées",o:["rimes croisées","rimes plates","rimes embrassées","rimes redoublées"],ex:"ABAB = croisées (alternées)."},
+ {c:"Rimes",q:"Schéma AABB :",a:"rimes plates (suivies)",o:["rimes plates (suivies)","rimes croisées","rimes embrassées","rimes riches"],ex:"AABB = plates / suivies."},
+ {c:"Rimes",q:"Schéma ABBA :",a:"rimes embrassées",o:["rimes embrassées","rimes croisées","rimes plates","rimes pauvres"],ex:"ABBA = embrassées (BB enfermé par AA)."},
+ {c:"Rimes",q:"Rime avec 1 seul son commun (ami / fini) :",a:"pauvre",o:["pauvre","suffisante","riche","léonine"],ex:"1 son = pauvre, 2 = suffisante, 3+ = riche."},
+ {c:"Rimes",q:"Rime avec 3 sons communs ou plus (victoire / mâchoire) :",a:"riche",o:["riche","pauvre","suffisante","plate"],ex:"≥3 sons communs = riche."},
+ {c:"Rimes",q:"Rime se terminant par un -e muet (« rose ») :",a:"féminine",o:["féminine","masculine","riche","interne"],ex:"Féminine = finit par -e muet ; sinon masculine."},
+
+ {c:"Sonorités",q:"Répétition d’un son CONSONNE :",a:"allitération",o:["allitération","assonance","paronomase","anaphore"],ex:"Allitération. Sons durs (k,t,r) = violence ; doux (l,s,f,m) = douceur."},
+ {c:"Sonorités",q:"Répétition d’un son VOYELLE :",a:"assonance",o:["assonance","allitération","diérèse","rime interne"],ex:"Assonance (ex. « ô » = plainte ; « i » = aigu)."},
+
+ {c:"Formes",q:"Strophe de 4 vers ?",a:"quatrain",o:["quatrain","tercet","distique","quintil"],ex:"4 vers = quatrain."},
+ {c:"Formes",q:"Strophe de 3 vers ?",a:"tercet",o:["tercet","quatrain","distique","sizain"],ex:"3 vers = tercet."},
+ {c:"Formes",q:"Strophe de 2 vers ?",a:"distique",o:["distique","tercet","quatrain","huitain"],ex:"2 vers = distique."},
+ {c:"Formes",q:"Strophe de 6 vers ?",a:"sizain",o:["sizain","quintil","huitain","tercet"],ex:"6 vers = sizain (5 = quintil, 8 = huitain)."},
+ {c:"Formes",q:"Forme fixe de 14 vers (2 quatrains + 2 tercets) ?",a:"sonnet",o:["sonnet","rondeau","ballade","ode"],ex:"Sonnet = 14 vers. La « chute » (dernier vers) est souvent décisive."},
+ {c:"Formes",q:"Dans le sonnet, le dernier vers, frappant, s’appelle la…",a:"chute (ou pointe)",o:["chute (ou pointe)","césure","volta","strophe"],ex:"La chute referme ou renverse le sens."},
+ {c:"Formes",q:"Poème lyrique de célébration, en strophes régulières ?",a:"ode",o:["ode","fable","satire","épopée"],ex:"Ode : célèbre (la joie, un héros, la nature)."},
+ {c:"Formes",q:"Poème de déploration (deuil, amour perdu) ?",a:"élégie",o:["élégie","ode","épopée","satire"],ex:"Élégie : plainte, mélancolie."},
+ {c:"Formes",q:"Long poème qui raconte les exploits d’un héros ?",a:"épopée",o:["épopée","élégie","sonnet","ballade"],ex:"Épopée : registre épique, grandeur, merveilleux."},
+
+ {c:"Figures",q:"« Cet homme est un lion » (sans outil) :",a:"métaphore",o:["métaphore","comparaison","métonymie","personnification"],ex:"Métaphore : rapprochement SANS outil ; transfère les qualités du comparant."},
+ {c:"Figures",q:"« Fort comme un lion » (avec outil) :",a:"comparaison",o:["comparaison","métaphore","allégorie","hyperbole"],ex:"Comparaison : outil (comme, tel, semblable à)."},
+ {c:"Figures",q:"Une métaphore prolongée sur plusieurs vers :",a:"métaphore filée",o:["métaphore filée","allégorie","comparaison","gradation"],ex:"La même image se développe et se poursuit."},
+ {c:"Figures",q:"Prêter vie/sentiments humains à une chose ou un animal :",a:"personnification",o:["personnification","allégorie","métonymie","hyperbole"],ex:"« le vent gémit », « la rivière chante »."},
+ {c:"Figures",q:"Idée abstraite représentée sous forme concrète (souvent majuscule) :",a:"allégorie",o:["allégorie","personnification","métaphore","périphrase"],ex:"« l’Angoisse plante son drapeau noir » : une idée devient personnage."},
+ {c:"Figures",q:"« Boire un verre », « lire un Zola » (élément lié) :",a:"métonymie",o:["métonymie","synecdoque","métaphore","périphrase"],ex:"Métonymie : contenant pour contenu, auteur pour œuvre…"},
+ {c:"Figures",q:"« Une voile » pour un bateau (la partie pour le tout) :",a:"synecdoque",o:["synecdoque","métonymie","allégorie","litote"],ex:"Synecdoque : cas particulier de métonymie (partie/tout)."},
+ {c:"Figures",q:"« L’astre du jour » pour le soleil :",a:"périphrase",o:["périphrase","métonymie","euphémisme","litote"],ex:"Périphrase : dire en plusieurs mots ce qu’un seul désignerait."},
+ {c:"Figures",q:"Répéter un mot en DÉBUT de plusieurs vers/phrases :",a:"anaphore",o:["anaphore","épiphore","gradation","énumération"],ex:"Anaphore : martèlement, obsession."},
+ {c:"Figures",q:"Répéter un mot en FIN de plusieurs vers/phrases :",a:"épiphore",o:["épiphore","anaphore","chiasme","assonance"],ex:"Épiphore : reprise en fin (inverse de l’anaphore)."},
+ {c:"Figures",q:"Suite de termes d’intensité croissante (Va, cours, vole) :",a:"gradation",o:["gradation","énumération","accumulation","anaphore"],ex:"Gradation : montée (ou descente) d’intensité."},
+ {c:"Figures",q:"Accumuler une longue liste de termes :",a:"énumération (accumulation)",o:["énumération (accumulation)","gradation","anaphore","chiasme"],ex:"Énumération : effet d’abondance, ou d’écrasement."},
+ {c:"Figures",q:"Deux mots de sens opposés dans le même groupe (« soleil noir ») :",a:"oxymore",o:["oxymore","antithèse","chiasme","paradoxe"],ex:"Oxymore : alliance de contraires en un seul groupe."},
+ {c:"Figures",q:"Opposer deux idées à distance (« ici le jour, là la nuit ») :",a:"antithèse",o:["antithèse","oxymore","gradation","parallélisme"],ex:"Antithèse : opposition qui rend visible un contraste, un déchirement."},
+ {c:"Figures",q:"Croiser l’ordre des termes (ABBA : manger pour vivre / vivre pour manger) :",a:"chiasme",o:["chiasme","parallélisme","anaphore","antithèse"],ex:"Chiasme : disposition en miroir."},
+ {c:"Figures",q:"Reprendre une même structure (« L’un anime le cœur, l’autre retient le bras ») :",a:"parallélisme",o:["parallélisme","chiasme","anaphore","gradation"],ex:"Parallélisme : même construction → met deux éléments sur le même plan."},
+ {c:"Figures",q:"Exagérer pour frapper (« des torrents de larmes ») :",a:"hyperbole",o:["hyperbole","litote","euphémisme","gradation"],ex:"Hyperbole : grossit → intensité, ou ridicule selon le contexte."},
+ {c:"Figures",q:"Dire moins pour suggérer plus (« je ne te hais point ») :",a:"litote",o:["litote","euphémisme","hyperbole","ironie"],ex:"Litote : atténuation apparente qui renforce."},
+ {c:"Figures",q:"Adoucir une réalité brutale (« il nous a quittés ») :",a:"euphémisme",o:["euphémisme","litote","périphrase","hyperbole"],ex:"Euphémisme : atténue ce qui choque."},
+ {c:"Figures",q:"Dire le contraire de ce qu’on pense, pour critiquer :",a:"ironie (antiphrase)",o:["ironie (antiphrase)","litote","euphémisme","périphrase"],ex:"Ironie/antiphrase : « quel beau travail ! » pour un désastre."},
+ {c:"Figures",q:"Fausse question dont la réponse est imposée :",a:"question rhétorique",o:["question rhétorique","apostrophe","exclamation","litote"],ex:"Question rhétorique : prend à témoin, impose une évidence."},
+ {c:"Figures",ti:true,q:"Interpeller une chose, un absent ou une idée (« Ô temps, suspends ton vol ! ») — figure ?",a:["apostrophe","apostrophe lyrique"],ex:"Apostrophe : interpellation directe."},
+ {c:"Figures",ti:true,q:"Rapprocher des mots aux sonorités proches (« qui se ressemble s’assemble ») — figure ?",a:["paronomase"],ex:"Paronomase : jeu sur des mots presque homophones."},
+
+ {c:"Mouvements",q:"XVIe — confiance en l’homme, savoir antique (Rabelais, Montaigne) :",a:"l’Humanisme",o:["l’Humanisme","le Classicisme","le Romantisme","le Réalisme"],ex:"Humanisme : l’homme au centre, retour aux Anciens, optimisme du savoir."},
+ {c:"Mouvements",q:"XVIe — défense du français, sonnet, Anciens (Ronsard, Du Bellay) :",a:"la Pléiade",o:["la Pléiade","le Parnasse","le Symbolisme","le Baroque"],ex:"La Pléiade : enrichir la langue française, sonnet amoureux."},
+ {c:"Mouvements",q:"Fin XVIe-début XVIIe — instabilité, illusion, mouvement, mort (D’Aubigné, Théophile de Viau) :",a:"le Baroque",o:["le Baroque","le Classicisme","les Lumières","le Réalisme"],ex:"Baroque : le monde changeant, l’illusion, l’excès."},
+ {c:"Mouvements",q:"XVIIe — mesure, raison, règles, bienséance (Molière, Racine, La Fontaine) :",a:"le Classicisme",o:["le Classicisme","le Baroque","le Romantisme","le Surréalisme"],ex:"Classicisme : équilibre, clarté, « plaire et instruire »."},
+ {c:"Mouvements",q:"XVIIIe — raison contre fanatisme, tolérance, critique (Voltaire, Diderot, Montesquieu) :",a:"les Lumières",o:["les Lumières","le Classicisme","le Romantisme","le Naturalisme"],ex:"Lumières : armes = ironie, apologue, conte philosophique."},
+ {c:"Mouvements",q:"1820-1850 — le moi, la passion, la nature-miroir (Hugo, Lamartine, Musset) :",a:"le Romantisme",o:["le Romantisme","le Réalisme","le Classicisme","le Parnasse"],ex:"Romantisme : lyrisme, mélancolie, nature reflet de l’âme."},
+ {c:"Mouvements",q:"1850-1870 — « l’art pour l’art », perfection formelle (Gautier, Leconte de Lisle) :",a:"le Parnasse",o:["le Parnasse","le Symbolisme","le Romantisme","le Surréalisme"],ex:"Parnasse : beauté impersonnelle, forme ciselée."},
+ {c:"Mouvements",q:"1850-1880 — peindre le réel sans idéaliser (Balzac, Flaubert, Maupassant) :",a:"le Réalisme",o:["le Réalisme","le Naturalisme","le Romantisme","le Symbolisme"],ex:"Réalisme : description fidèle de la société, détail vrai."},
+ {c:"Mouvements",q:"1870-1890 — réalisme + science, hérédité et milieu (Zola) :",a:"le Naturalisme",o:["le Naturalisme","le Réalisme","le Parnasse","le Symbolisme"],ex:"Naturalisme : le roman comme « expérience », déterminisme."},
+ {c:"Mouvements",q:"Fin XIXe — suggérer par symboles, musicalité (Verlaine, Mallarmé) :",a:"le Symbolisme",o:["le Symbolisme","le Parnasse","le Réalisme","le Classicisme"],ex:"Symbolisme : suggérer plutôt que nommer ; Baudelaire l’annonce."},
+ {c:"Mouvements",q:"Années 1920 — écriture automatique, rêve, inconscient (Breton, Éluard) :",a:"le Surréalisme",o:["le Surréalisme","le Symbolisme","le Dadaïsme","le Parnasse"],ex:"Surréalisme : libérer l’imaginaire, le hasard, le rêve."},
+ {c:"Mouvements",q:"1916 — provocation, refus du sens, table rase (Tzara) :",a:"le Dadaïsme",o:["le Dadaïsme","le Surréalisme","le Symbolisme","le Romantisme"],ex:"Dada : dérision totale, anti-art, né du dégoût de la guerre."},
+ {c:"Mouvements",q:"1940-1950 — absurdité de l’existence, liberté, engagement (Camus, Sartre, Beckett) :",a:"l’Absurde / l’Existentialisme",o:["l’Absurde / l’Existentialisme","le Surréalisme","le Naturalisme","le Romantisme"],ex:"L’homme face à un monde sans sens ; liberté et responsabilité."},
+ {c:"Mouvements",q:"Années 1950-60 — refus de l’intrigue et du personnage classiques (Robbe-Grillet, Sarraute) :",a:"le Nouveau Roman",o:["le Nouveau Roman","le Naturalisme","le Réalisme","le Surréalisme"],ex:"Nouveau Roman : déconstruit le récit traditionnel."},
+ {c:"Mouvements",q:"Années 1930 — affirmation de l’identité noire (Césaire, Senghor) :",a:"la Négritude",o:["la Négritude","le Surréalisme","le Parnasse","l’Humanisme"],ex:"Négritude : fierté noire contre le colonialisme."},
+ {c:"Mouvements",q:"Baudelaire (Les Fleurs du Mal, 1857) fonde surtout la…",a:"modernité poétique",o:["modernité poétique","Pléiade","poésie classique","Négritude"],ex:"Baudelaire : transfigurer le réel et le laid → modernité."},
+
+ {c:"Registres",q:"« Je », sentiments intimes, « ô », nature-miroir → registre…",a:"lyrique",o:["lyrique","épique","satirique","didactique"],ex:"Lyrique : faire partager une émotion personnelle."},
+ {c:"Registres",q:"Plainte douce, deuil, regret, mélancolie → registre…",a:"élégiaque",o:["élégiaque","comique","polémique","épique"],ex:"Élégiaque : tristesse douce (dérive de l’élégie)."},
+ {c:"Registres",q:"Lexique de la douleur, exclamations, pour émouvoir → registre…",a:"pathétique",o:["pathétique","didactique","comique","oratoire"],ex:"Pathétique : inspirer la pitié, l’émotion forte."},
+ {c:"Registres",q:"Fatalité, mort, impuissance face au destin → registre…",a:"tragique",o:["tragique","comique","épique","fantastique"],ex:"Tragique : l’homme écrasé par une force qui le dépasse."},
+ {c:"Registres",q:"Démesure, hyperboles, pluriels, héroïsme → registre…",a:"épique",o:["épique","lyrique","élégiaque","ironique"],ex:"Épique : souffle, grandeur, combats amplifiés."},
+ {c:"Registres",q:"Jeux de mots, quiproquos, exagération, pour faire rire → registre…",a:"comique",o:["comique","tragique","pathétique","didactique"],ex:"Comique : provoquer le rire."},
+ {c:"Registres",q:"Moquerie qui critique un défaut ou la société → registre…",a:"satirique",o:["satirique","lyrique","merveilleux","épique"],ex:"Satirique : dénoncer en raillant."},
+ {c:"Registres",q:"Attaque directe, questions oratoires, lexique dévalorisant → registre…",a:"polémique",o:["polémique","didactique","lyrique","merveilleux"],ex:"Polémique : combattre une thèse, prendre l’adversaire à partie."},
+ {c:"Registres",q:"Volonté d’instruire, ton explicatif → registre…",a:"didactique",o:["didactique","pathétique","comique","tragique"],ex:"Didactique : transmettre un savoir, une leçon."},
+ {c:"Registres",q:"Hésitation entre réel et surnaturel, peur → registre…",a:"fantastique",o:["fantastique","merveilleux","épique","comique"],ex:"Fantastique : le doute, l’inquiétude (vs merveilleux = surnaturel accepté)."},
+ {c:"Registres",q:"Surnaturel admis sans surprise (fées, dieux, magie) → registre…",a:"merveilleux",o:["merveilleux","fantastique","réaliste","tragique"],ex:"Merveilleux : conte, mythe ; le surnaturel va de soi."},
+ {c:"Registres",ti:true,q:"Registre de l’éloge ou du blâme solennel (discours) — adjectif en « ora- » ?",a:["oratoire"],ex:"Oratoire : éloquence du discours (éloge = laudatif / épidictique)."},
+
+ {c:"Procédé→Effet",q:"Effet d’une allitération en sons DURS (r, k, t) ?",a:"suggère la violence / la dureté",o:["suggère la violence / la dureté","suggère la douceur","ralentit le vers","crée une rime riche"],ex:"Sons durs = brutalité, agressivité, heurt."},
+ {c:"Procédé→Effet",q:"Effet d’une anaphore ?",a:"martèle / impose une obsession",o:["martèle / impose une obsession","adoucit le propos","crée une ellipse","raccourcit le vers"],ex:"L’anaphore insiste, hypnotise, structure le passage."},
+ {c:"Procédé→Effet",q:"Effet d’un enjambement ?",a:"continuité / débordement",o:["continuité / débordement","arrêt brutal","silence","ironie"],ex:"La phrase déborde le vers → mouvement qui ne s’arrête pas."},
+ {c:"Procédé→Effet",q:"Effet d’une diérèse (vi-o-lon) ?",a:"allonge et met le mot en valeur",o:["allonge et met le mot en valeur","accélère le vers","crée une rime","supprime une syllabe"],ex:"La diérèse étire le mot, le souligne."},
+ {c:"Procédé→Effet",q:"Effet d’une question rhétorique ?",a:"prend le lecteur à témoin",o:["prend le lecteur à témoin","donne une info neutre","crée une pause","atténue l’idée"],ex:"Impose une évidence, implique le lecteur."},
+ {c:"Procédé→Effet",ti:true,q:"Quand le décor (pluie, ciel bas) reflète l’état d’âme, on parle de paysage-… ?",a:["paysage-miroir","paysage miroir","paysage etat d ame"],ex:"Paysage-miroir : le monde extérieur = la tristesse intérieure."},
+ {c:"Procédé→Effet",ti:true,q:"Le maillon qui relie un procédé au sens et évite la paraphrase : « …, … suggère ». Mots manquants ?",a:["ce qui","ce qui suggere","ce qui suggère"],ex:"« …CE QUI suggère/mime/dénonce… » : sans lui = paraphrase = 0."},
+
+ {c:"Repérer",ti:true,q:"« Cette obscure clarté qui tombe des étoiles » (Corneille) — figure ?",a:["oxymore"],ex:"Oxymore : « obscure » + « clarté », contraires accolés."},
+ {c:"Repérer",ti:true,q:"« Je vis, je meurs ; je me brûle et me noie » (L. Labé) — figure dominante ?",a:["antithèse","antitheses","antithèses"],ex:"Antithèses : vivre/mourir, brûler/se noyer → le déchirement amoureux."},
+ {c:"Repérer",ti:true,q:"« Le vent gémissait dans les arbres » — figure ?",a:["personnification"],ex:"Personnification : le vent « gémit » comme un vivant."},
+ {c:"Repérer",ti:true,q:"« Il versait des torrents de larmes » — figure ?",a:["hyperbole"],ex:"Hyperbole : exagération (« torrents »)."},
+ {c:"Repérer",ti:true,q:"« Va, cours, vole, et nous venge » (Corneille) — figure ?",a:["gradation"],ex:"Gradation : intensité croissante des verbes."},
+ {c:"Repérer",ti:true,q:"« Pour qui sont ces serpents qui sifflent sur vos têtes ? » (Racine) — procédé sonore ?",a:["allitération","alliteration"],ex:"Allitération en [s] : imite le sifflement."},
+ {c:"Repérer",ti:true,q:"« Cette faucille d’or dans le champ des étoiles » (Hugo) — figure ?",a:["métaphore","metaphore"],ex:"Métaphore : la lune en croissant = une faucille d’or."},
+ {c:"Repérer",ti:true,q:"« Un repos éternel » pour dire la mort — figure ?",a:["euphémisme","euphemisme"],ex:"Euphémisme : adoucir une réalité brutale."},
+
+ {c:"Plan",kind:"plan",
+  text:"Joachim Du Bellay, « Heureux qui, comme Ulysse… » (Les Regrets, 1558)\n\nHeureux qui, comme Ulysse, a fait un beau voyage,\nOu comme cestuy-là qui conquit la toison,\nEt puis est retourné, plein d’usage et raison,\nVivre entre ses parents le reste de son âge !\n\nQuand reverrai-je, hélas, de mon petit village\nFumer la cheminée, et en quelle saison\nReverrai-je le clos de ma pauvre maison,\nQui m’est une province, et beaucoup davantage ?\n\n[…] Plus mon Loire gaulois que le Tibre latin,\nPlus mon petit Liré que le mont Palatin,\nEt plus que l’air marin la douceur angevine.",
+  q:"Sujet : « Comment le poète exprime-t-il la nostalgie de son pays natal ? » Quel plan choisir ?",
+  o:["I. La nostalgie dite par les références antiques (Ulysse, Jason) — II. La supériorité affective du pays natal sur la grandeur de Rome",
+     "I. Les figures de style du poème — II. La versification et les rimes",
+     "I. Un éloge du voyage et de l’aventure — II. Un éloge de la ville de Rome",
+     "I. Vers 1 à 4 — II. Vers 5 à 8 — III. Vers 9 à 14"],
+  a:"I. La nostalgie dite par les références antiques (Ulysse, Jason) — II. La supériorité affective du pays natal sur la grandeur de Rome",
+  ex:"Le bon plan suit une PROGRESSION de sens. ❌ figures/versification = plan fond-forme interdit. ❌ éloge du voyage/de Rome = contresens (le poème préfère le village à Rome). ❌ vers par vers = paraphrase."},
+ {c:"Plan",kind:"plan",
+  text:"Charles Baudelaire, « Spleen » (Les Fleurs du Mal, 1857)\n\n« Quand le ciel bas et lourd pèse comme un couvercle… » (le ciel devient prison), puis « la terre changée en un cachot humide… », « la pluie […] imite les barreaux… », enfin « les cloches […] lancent un affreux hurlement » et « l’Angoisse […] plante son drapeau noir ».",
+  q:"Sujet : « Comment Baudelaire transforme un paysage de pluie en mise en scène d’une âme vaincue ? » Quel plan ?",
+  o:["I. Un enfermement progressif (ciel-couvercle, cachot, barreaux) — II. La crise : l’explosion des cloches — III. La défaite : le triomphe de l’Angoisse",
+     "I. Le thème de la pluie — II. Le thème de la tristesse",
+     "I. Le fond (les idées) — II. La forme (le style)",
+     "I. La météo dans le poème — II. La religion (les cloches)"],
+  a:"I. Un enfermement progressif (ciel-couvercle, cachot, barreaux) — II. La crise : l’explosion des cloches — III. La défaite : le triomphe de l’Angoisse",
+  ex:"Le bon plan épouse le MOUVEMENT du texte (montée → crise → chute). Les autres : fond-forme, axes redondants, ou repérage thématique plat."},
+ {c:"Plan",kind:"plan",
+  text:"Pierre de Ronsard, « Mignonne, allons voir si la rose… » (Odes, 1550)\n\nLe poète invite la jeune femme à regarder une rose épanouie le matin, puis fanée le soir ; il en tire une leçon : la beauté est éphémère, il faut « cueillir » la jeunesse (carpe diem).",
+  q:"Sujet : « Comment ce poème lie l’éloge de la beauté et l’invitation à profiter du temps ? » Quel plan ?",
+  o:["I. La célébration de la beauté (rose / jeune femme) — II. La fragilité du temps qui passe — III. L’invitation à jouir de l’instant (carpe diem)",
+     "I. La rose — II. La femme — III. Le poète",
+     "I. Les métaphores — II. Les comparaisons — III. Les rimes",
+     "I. Le poème est beau — II. Le poème est triste"],
+  a:"I. La célébration de la beauté (rose / jeune femme) — II. La fragilité du temps qui passe — III. L’invitation à jouir de l’instant (carpe diem)",
+  ex:"Progression logique : beauté → menace du temps → leçon. ❌ rose/femme/poète = découpage par sujet sans idée. ❌ métaphores/comparaisons/rimes = catalogue."},
+
+ {c:"Méthode",q:"La SEULE question devant chaque procédé, pour ne pas paraphraser :",a:"« et alors ? quel effet ? »",o:["« et alors ? quel effet ? »","« qui est l’auteur ? »","« quelle est la date ? »","« combien de strophes ? »"],ex:"Procédé → EFFET → lien au sens. Sans le « ce qui… », c’est de la paraphrase."},
+ {c:"Méthode",q:"Dans une image, le mot réel = … ; l’image employée = …",a:"comparé / comparant",o:["comparé / comparant","sujet / verbe","thème / propos","signe / sens"],ex:"On transfère les qualités du COMPARANT sur le COMPARÉ."},
+ {c:"Méthode",q:"Le plan interdit qui coûte le plus cher au bac :",a:"le plan fond / forme",o:["le plan fond / forme","le plan thématique","le plan dialectique","le plan progressif"],ex:"Jamais une partie « idées » + une partie « style » : chaque axe NOUE forme et sens."},
+ {c:"Méthode",ti:true,q:"Recopier ce que dit le texte sans l’analyser, c’est faire de la… (mot en « para- ») ?",a:["paraphrase"],ex:"Paraphrase = faute majeure ; toujours ajouter l’effet et le sens."},
+];
+
+const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+function checkTI(input,answers){const n=norm(input);if(!n)return false;return (Array.isArray(answers)?answers:[answers]).some(a=>{const na=norm(a);return n===na||(na.length>4&&n.includes(na))||(n.length>4&&na.includes(n));});}
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+let MODE="all",S={},G={};
+const app=document.getElementById("app");
+function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function hl(q){return esc(q).replace(/«([^»]*)»/g,'«<span class="hl">$1</span>»');}
+
+function start(mode,cat){
+  MODE=mode; let pool=DECK.map((c,i)=>i);
+  if(mode==="cat") pool=pool.filter(i=>DECK[i].c===cat);
+  if(mode==="mcq") pool=pool.filter(i=>DECK[i].o&&!DECK[i].ti);
+  S={}; pool.forEach(i=>S[i]={seen:false,mcq:0,ti:0,wrong:0,mastered:false,needVerify:false});
+  G={pool,correct:0,streak:0,best:0,queue:[],last:-1,phase:"q",cur:null,curMode:null};
+  render();
+}
+function pickIndex(){
+  const pool=G.pool;
+  while(G.queue.length){const x=G.queue.shift(); if(!S[x].mastered && (x!==G.last||G.queue.length===0)) return x;}
+  for(const i of pool) if(S[i].needVerify&&!S[i].mastered&&i!==G.last) return i;
+  for(const i of shuffle(pool)) if(!S[i].seen) return i;
+  for(const i of shuffle(pool)) if(!S[i].mastered&&i!==G.last) return i;
+  for(const i of pool) if(!S[i].mastered) return i;
+  return null;
+}
+function decideMode(i){const c=DECK[i];
+  if(c.kind==="plan") return "plan"; if(c.ti) return "ti"; if(MODE==="mcq") return "mcq";
+  if(S[i].needVerify) return "ti"; if(S[i].mcq===0&&S[i].ti===0) return "mcq"; return "ti";}
+function masteredCount(){return G.pool.filter(i=>S[i].mastered).length;}
+
+function render(){
+  const i=pickIndex(); if(i===null) return finish();
+  S[i].seen=true; G.cur=i; G.phase="q"; const c=DECK[i], m=decideMode(i); G.curMode=m;
+  const total=G.pool.length, done=masteredCount(), pct=Math.round(done/total*100);
+  const tag=m==="plan"?'<span class="tag plan">Choisir le plan</span>':(m==="ti"?'<span class="tag saisie">Saisie libre</span>':'<span class="tag">QCM</span>');
+  const textBlock=c.text?`<div class="text">${esc(c.text)}</div>`:"";
+  let body;
+  if(m==="ti"){
+    body=`<input class="ti" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tape ta réponse…"><div class="fb" id="fb"></div><div class="btns"><button class="act" id="primary">Valider</button></div>`;
+  } else {
+    const opts=shuffle(c.o.slice());
+    body=`<div class="opts" id="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="fb" id="fb"></div><div class="btns" id="nb" style="display:none"><button class="act" id="primary">Suivante →</button></div>`;
+  }
+  app.innerHTML=`<header><h1>🎴 ${c.c}</h1><span class="pill">${done}/${total} maîtrisées</span></header>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="meta"><span>✅ <b>${G.correct}</b> · 🔁 ${G.pool.filter(x=>S[x].wrong>0&&!S[x].mastered).length} à revoir</span><span class="streak">🔥 ${G.streak} (record ${G.best})</span></div>
+    <div class="card">${tag}${textBlock}<div class="q">${hl(c.q)}</div>${body}</div>
+    <button class="act ghost" onclick="home()" style="margin-bottom:6px">← Menu</button>`;
+  if(m==="ti"){document.getElementById("ti").focus(); document.getElementById("primary").onclick=()=>submitTI(i);}
+  else document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answerMCQ(i,b));
+}
+function award(ok){if(ok){G.correct++;G.streak++;G.best=Math.max(G.best,G.streak);}else G.streak=0;}
+
+function answerMCQ(i,btn){
+  const c=DECK[i],fb=document.getElementById("fb"),chosen=btn.getAttribute("data-o"),ok=chosen===c.a;
+  document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const o=b.getAttribute("data-o");if(o===c.a)b.classList.add("good");if(o===chosen&&!ok)b.classList.add("bad");});
+  award(ok); G.phase="fb";
+  if(ok){ if(c.kind==="plan") S[i].mastered=true; else {S[i].mcq++; if(MODE==="mcq"){if(S[i].mcq>=2)S[i].mastered=true;} else S[i].needVerify=true;} }
+  else {S[i].wrong++;S[i].needVerify=false;G.queue.push(i);if(c.kind!=="plan")G.queue.push(i);}
+  const extra=(ok&&S[i].needVerify)?`<span class="ex">👍 Reconnu — on le vérifiera en <b>saisie libre</b> pour valider que tu le sais vraiment.</span>`:"";
+  fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=(ok?"✅ Correct.":`❌ Réponse : <span class="ans">${esc(c.a)}</span>`)+`<span class="ex">${esc(c.ex)}</span>`+extra;
+  if(!ok) rewrite(i,fb,c);
+  const nb=document.getElementById("nb"); if(nb){nb.style.display="flex";document.getElementById("primary").onclick=()=>{G.last=i;render();};}
+}
+function submitTI(i){
+  if(G.phase!=="q") return;
+  const c=DECK[i],fb=document.getElementById("fb"),val=document.getElementById("ti").value,ok=checkTI(val,c.a);
+  document.getElementById("ti").disabled=true; award(ok); G.phase="fb";
+  if(ok){S[i].ti++;S[i].mastered=true;S[i].needVerify=false;}
+  else {S[i].wrong++;S[i].needVerify=false;S[i].mastered=false;G.queue.push(i);G.queue.push(i);}
+  fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=(ok?"✅ Su ! (saisie réussie)":`❌ Réponse : <span class="ans">${esc(Array.isArray(c.a)?c.a[0]:c.a)}</span>`)+`<span class="ex">${esc(c.ex)}</span>`;
+  const p=document.getElementById("primary"); p.textContent="Suivante →"; p.onclick=()=>{G.last=i;render();};
+  if(!ok) rewrite(i,fb,c); else p.focus();
+}
+function rewrite(i,fb,c){
+  const ans=Array.isArray(c.a)?c.a[0]:c.a; const d=document.createElement("div"); d.className="rewrite";
+  d.innerHTML=`✍️ Réécris la réponse pour la fixer :<input class="ti" id="rw" autocomplete="off" placeholder="${esc(ans)}">`;
+  fb.appendChild(d); const rw=document.getElementById("rw"); rw.focus();
+  rw.addEventListener("input",()=>{rw.style.borderColor=checkTI(rw.value,c.a)?"var(--green)":"var(--line)";});
+}
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Enter")return; const rw=document.getElementById("rw");
+  if(rw&&document.activeElement===rw){e.preventDefault(); if(checkTI(rw.value,DECK[G.cur].a)){G.last=G.cur;render();} return;}
+  if(G.phase==="q"&&G.curMode==="ti"){e.preventDefault();submitTI(G.cur);return;}
+  if(G.phase==="fb"){e.preventDefault();G.last=G.cur;render();}
+});
+function finish(){
+  const know=G.pool.filter(i=>{const c=DECK[i];return c.kind!=="plan"&&S[i].ti>0;}).length;
+  const planOk=G.pool.filter(i=>DECK[i].kind==="plan"&&S[i].mastered).length;
+  const onlyReco=G.pool.filter(i=>!DECK[i].ti&&DECK[i].kind!=="plan"&&S[i].mcq>0&&S[i].ti===0).length;
+  const wrongCats={}; G.pool.forEach(i=>{if(S[i].wrong>0&&!S[i].mastered){const k=DECK[i].c;wrongCats[k]=(wrongCats[k]||0)+1;}});
+  app.innerHTML=`<header><h1>🎴 Poésie · Commentaire</h1></header>
+   <div class="card done"><div class="big">${know>=G.pool.length*0.7?"🏆":know>=G.pool.length*0.4?"💪":"📈"}</div>
+     <h2>Session terminée</h2>
+     <div class="stat2">
+       <div><b class="g">${know}</b><span style="font-size:11px;color:var(--soft)">vraiment sus<br>(saisie)</span></div>
+       <div><b class="y">${onlyReco}</b><span style="font-size:11px;color:var(--soft)">reconnus<br>QCM seult</span></div>
+       <div><b>${G.best}</b><span style="font-size:11px;color:var(--soft)">record<br>série 🔥</span></div>
+     </div>
+     ${onlyReco>0?`<p style="color:var(--gold)">⚠️ ${onlyReco} cartes reconnues en QCM mais jamais retapées : relance pour les fixer vraiment.</p>`:""}
+     ${Object.keys(wrongCats).length?`<p>À revoir :</p>${Object.keys(wrongCats).map(c=>`<span class="chip bad">${c} ×${wrongCats[c]}</span>`).join("")}`:`<p>Tout maîtrisé. 🎯</p>`}
+     <div class="btns" style="max-width:340px;margin:18px auto 0"><button class="act" onclick="start('${MODE}')">Recommencer</button><button class="act ghost" onclick="home()">Menu</button></div>
+   </div>`;
+}
+function home(){
+  const cats={}; DECK.forEach(c=>cats[c.c]=(cats[c.c]||0)+1);
+  const order=["Mètres","Scansion","Rimes","Sonorités","Formes","Figures","Mouvements","Registres","Procédé→Effet","Repérer","Plan","Méthode"];
+  const cks=Object.keys(cats).sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+  app.innerHTML=`<header><h1>🎴 Poésie · Commentaire</h1><span class="pill">${DECK.length} cartes</span></header>
+   <p style="color:var(--soft);font-size:13px;margin-bottom:14px">Apprendre : QCM pour découvrir, puis <b>saisie libre obligatoire</b> pour prouver que tu sais vraiment (pas juste deviner). Erreurs répétées + réécriture forcée.</p>
+   <div class="modes">
+     <div class="mode" onclick="start('all')"><span class="ic">🚀</span><div><h3>Tout réviser (Apprendre)</h3><p>QCM → vérification en saisie. Anti-devinette.</p></div><span class="n"><b>${DECK.length}</b>cartes</span></div>
+     <div class="mode" onclick="start('mcq')"><span class="ic">⚡</span><div><h3>QCM rapide</h3><p>Choix multiples seulement, pour chauffer.</p></div></div>
+   </div>
+   <div class="sec">Par thème</div>
+   <div class="modes">${cks.map(c=>`<div class="mode" onclick="start('cat','${c}')"><span class="ic">📂</span><div><h3>${c}</h3></div><span class="n"><b>${cats[c]}</b></span></div>`).join("")}</div>`;
+}
+home();
+</script>
+</body>
+</html>
